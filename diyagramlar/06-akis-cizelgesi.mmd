@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Başla"]) --> B[/"Talep no ve araç seçimini gir"/]
+    B --> K1{"K1: Talep<br/>onaylı mı?"}
+    K1 -- "Hayır" --> X1[/"Uyarı: talep<br/>onaylı değil"/]
+    K1 -- "Evet" --> K2{"K2: Araç durumu<br/>AKTIF mi?"}
+    K2 -- "Hayır" --> X2[/"Uyarı: araç<br/>kullanıma<br/>açık değil"/]
+    K2 -- "Evet" --> K3{"K3: Muayene görev<br/>bitişinde geçerli mi?"}
+    K3 -- "Hayır" --> X3[/"Uyarı: muayene<br/>geçerli değil"/]
+    K3 -- "Evet" --> K4{"K4: Koltuk sayısı<br/>yolcuya yeterli mi?"}
+    K4 -- "Hayır" --> X4[/"Uyarı: koltuk<br/>yetersiz"/]
+    K4 -- "Evet" --> K5{"K5: Aralıkta çakışan<br/>tahsis var mı?"}
+    K5 -- "Evet" --> X5[/"Uyarı: araç<br/>başka göreve<br/>ayrılmış"/]
+    K5 -- "Hayır" --> E["TAHSIS kaydı oluştur<br/>Talep durumu = TAHSISLI"]
+    E --> G[/"Tahsis bilgisini personele göster"/]
+    G --> Z(["Bitir"])
+    X1 --> Z
+    X2 --> Z
+    X3 --> Z
+    X4 --> Z
+    X5 --> Z

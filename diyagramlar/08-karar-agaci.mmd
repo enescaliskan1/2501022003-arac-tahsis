@@ -1,0 +1,8 @@
+flowchart LR
+    B["Talep<br/>kabul kuralı"] --> C1{"Zaman aralığı<br/>geçerli mi?"}
+    C1 -- "Hayır" --> U1["Uyarı: zaman aralığı hatalı"]
+    C1 -- "Evet" --> C2{"Ehliyet görev<br/>bitişinde geçerli mi?"}
+    C2 -- "Hayır" --> U2["Uyarı: ehliyet geçersiz"]
+    C2 -- "Evet" --> C3{"Gecikmiş<br/>iadesi var mı?"}
+    C3 -- "Evet" --> U3["Uyarı: önce araç iade edilmeli"]
+    C3 -- "Hayır" --> OK["Talebi kaydet,<br/>amire gönder"]

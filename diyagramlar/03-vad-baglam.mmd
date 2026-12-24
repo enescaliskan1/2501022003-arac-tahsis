@@ -1,0 +1,20 @@
+flowchart LR
+    P["Personel"]
+    A["Birim Amiri"]
+    F["Filo Sorumlusu"]
+    S0(("0<br/>Araç Tahsis<br/>Sistemi"))
+    P -- "araç talebi" --> S0
+    S0 -- "talep kaydı veya uyarı" --> P
+    S0 -- "onay sonucu" --> P
+    S0 -- "tahsis bilgisi" --> P
+    S0 -- "onay bekleyen talepler" --> A
+    A -- "onay kararı ve gerekçe" --> S0
+    S0 -- "birim kota raporu" --> A
+    F -- "araç, birim, kullanıcı tanımları" --> S0
+    S0 -- "onaylı talepler ve uygun araçlar" --> F
+    F -- "araç seçimi ve teslim km" --> S0
+    F -- "iade bilgisi" --> S0
+    F -- "rapor dönemi" --> S0
+    S0 -- "araç kullanım raporu" --> F
+    S0 -- "geciken iadeler listesi" --> F
+    linkStyle default interpolate linear

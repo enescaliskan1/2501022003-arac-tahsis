@@ -1,0 +1,70 @@
+flowchart LR
+    F1["Filo Sorumlusu"]
+    P1(["1.0 Tanım Yönetimi"])
+    D1a[("D1 Birimler ve Kullanıcılar")]
+    D2a[("D2 Araçlar")]
+    F1 -- "araç, birim, kullanıcı tanımları" --> P1
+    P1 -- "birim ve kullanıcı kaydı" --> D1a
+    P1 -- "araç kaydı" --> D2a
+
+    PE2["Personel"]
+    D1b[("D1 Birimler ve Kullanıcılar")]
+    D5b[("D5 Tahsisler")]
+    P2(["2.0 Talep Alma"])
+    D3b[("D3 Talepler")]
+    PE2 -- "araç talebi" --> P2
+    P2 -- "talep kaydı veya uyarı" --> PE2
+    D1b -- "ehliyet ve rol bilgisi" --> P2
+    D5b -- "gecikmiş iade bilgisi" --> P2
+    P2 -- "yeni talep" --> D3b
+
+    D1c[("D1 Birimler ve Kullanıcılar")]
+    A3["Birim Amiri"]
+    P3(["3.0 Talep Onaylama"])
+    D3c[("D3 Talepler")]
+    D4c[("D4 Onaylar")]
+    PE3["Personel"]
+    D1c -- "amirin birimi" --> P3
+    A3 -- "onay kararı ve gerekçe" --> P3
+    P3 -- "onay bekleyen talepler" --> A3
+    P3 -- "onay veya ret durumu" --> D3c
+    D3c -- "bekleyen talep" --> P3
+    P3 -- "karar kaydı" --> D4c
+    D4c -- "geçmiş kararlar" --> P3
+    P3 -- "onay sonucu" --> PE3
+
+    F4["Filo Sorumlusu"]
+    D1d[("D1 Birimler ve Kullanıcılar")]
+    P4(["4.0 Tahsis, Teslim ve İade"])
+    D2d[("D2 Araçlar")]
+    D3d[("D3 Talepler")]
+    D5d[("D5 Tahsisler")]
+    PE4["Personel"]
+    F4 -- "araç seçimi ve teslim km" --> P4
+    F4 -- "iade bilgisi" --> P4
+    P4 -- "onaylı talepler ve uygun araçlar" --> F4
+    D1d -- "personel ve birim adı" --> P4
+    P4 -- "güncel km" --> D2d
+    D2d -- "durum, koltuk, muayene, km" --> P4
+    P4 -- "tahsis ve iade durumu" --> D3d
+    D3d -- "onaylı talep" --> P4
+    P4 -- "tahsis, teslim, iade kaydı" --> D5d
+    D5d -- "mevcut tahsisler" --> P4
+    P4 -- "tahsis bilgisi" --> PE4
+
+    D1e[("D1 Birimler ve Kullanıcılar")]
+    D2e[("D2 Araçlar")]
+    D3e[("D3 Talepler")]
+    D5e[("D5 Tahsisler")]
+    P5(["5.0 Raporlama"])
+    F5["Filo Sorumlusu"]
+    A5["Birim Amiri"]
+    D1e -- "birim, kota, personel" --> P5
+    D2e -- "araç bilgisi" --> P5
+    D3e -- "planlanan zamanlar" --> P5
+    D5e -- "km ve iade kayıtları" --> P5
+    P5 -- "araç kullanım raporu" --> F5
+    P5 -- "geciken iadeler listesi" --> F5
+    F5 -- "rapor dönemi" --> P5
+    P5 -- "birim kota raporu" --> A5
+    linkStyle default interpolate linear

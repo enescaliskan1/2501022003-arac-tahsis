@@ -1,0 +1,62 @@
+erDiagram
+    BIRIM ||--o{ KULLANICI : "çalıştırır"
+    KULLANICI ||--o{ TALEP : "açar"
+    TALEP ||--o| ONAY : "sonuçlanır"
+    KULLANICI ||--o{ ONAY : "karar verir"
+    TALEP ||--o| TAHSIS : "karşılanır"
+    ARAC ||--o{ TAHSIS : "ayrılır"
+    KULLANICI ||--o{ TAHSIS : "düzenler"
+    BIRIM {
+        int birim_id PK
+        string birim_adi UK
+        int aylik_km_kotasi
+    }
+    KULLANICI {
+        int kullanici_id PK
+        int birim_id FK
+        string ad_soyad
+        string eposta UK
+        string sifre_ozeti
+        string rol
+        date ehliyet_bitis
+    }
+    ARAC {
+        int arac_id PK
+        string plaka UK
+        string marka_model
+        int koltuk_sayisi
+        int guncel_km
+        date muayene_bitis
+        string durum
+    }
+    TALEP {
+        int talep_id PK
+        int kullanici_id FK
+        string gidilecek_yer
+        string gorev_aciklamasi
+        datetime baslangic_zamani
+        datetime bitis_zamani
+        int yolcu_sayisi
+        string durum
+        datetime olusturma_zamani
+    }
+    ONAY {
+        int onay_id PK
+        int talep_id FK, UK
+        int onaylayan_id FK
+        string karar
+        string gerekce
+        datetime karar_zamani
+    }
+    TAHSIS {
+        int tahsis_id PK
+        int talep_id FK, UK
+        int arac_id FK
+        int filo_sorumlusu_id FK
+        datetime tahsis_zamani
+        datetime teslim_zamani
+        int cikis_km
+        datetime iade_zamani
+        int donus_km
+        string iade_notu
+    }

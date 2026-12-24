@@ -1,0 +1,13 @@
+flowchart TD
+    E01["E-01 Giriş"]
+    E01 -- "Personel" --> E02["E-02 Taleplerim"]
+    E01 -- "Birim Amiri" --> E04["E-04 Talep Onayı"]
+    E01 -- "Filo Sorumlusu" --> E05["E-05 Tahsis<br/>ve Teslim"]
+    E02 --> E03["E-03 Talep Oluştur"]
+    E04 --> E07["E-07 Raporlar"]
+    E05 --> E06["E-06 İade Al"]
+    E05 --> E07
+    E05 --> E08["E-08 Tanımlar"]
+    E07 --> R1["R-01 Araç<br/>Kullanım"]
+    E07 --> R2["R-02 Birim<br/>Kota"]
+    E07 --> R3["R-03 Geciken<br/>İadeler"]

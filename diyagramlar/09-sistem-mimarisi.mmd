@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph IST["İstemci"]
+        T["Personel ve amir<br/>telefon veya bilgisayar"]
+        M["Filo sorumlusu<br/>masaüstü"]
+    end
+    subgraph SUN["Kurum içi sunucu"]
+        W["Web uygulaması<br/>oturum ve rol denetimi"]
+        V[("SQL veritabanı<br/>6 tablo, kısıtlar,<br/>tetikleyiciler")]
+        Y[("Günlük yedek")]
+    end
+    T -- "HTTPS" --> W
+    M -- "HTTPS" --> W
+    W -- "SQL" --> V
+    V -- "her gece" --> Y
